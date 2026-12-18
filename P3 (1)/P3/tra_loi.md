@@ -30,7 +30,7 @@ Trong mục **Rendered Fonts**, các bản có nhúng phông đều hiển thị
 
 `ban-link` và `ban-moi-kieu` đặt thẻ `<link>` Google Fonts trước `<link>` đến `style.css`, nên CSS Google xuất hiện trước `style.css` trong Network. `ban-import` đặt `@import` ở đầu `style.css`, nên trình duyệt phải tải `style.css` trước rồi mới tải CSS Google.
 
-Thứ tự trong `ban-import-sau` lệch hoàn toàn khỏi dự đoán ban đầu vì `@import` được đặt sau quy tắc `body`. Trình duyệt không tải CSS Google và không tải tệp phông; trang dùng các phông dự phòng Georgia và Arial.
+Trong `ban-import-sau`, dự đoán ban đầu đã ghi đúng là trình duyệt không tải CSS Google, nên không tải tệp phông và trang dùng các phông dự phòng Georgia và Arial. Kết quả đo trùng với dự đoán này vì `@import` được đặt sau quy tắc `body`, không hợp lệ.
 
 Số tệp phông thực đo là số yêu cầu `.woff2` mà trang tải được cho các ký tự/kiểu đang dùng, không bằng tổng số kiểu phông khai báo trong URL Google. Đây là lý do `ban-moi-kieu` tải 8 tệp dù khai báo nhiều kiểu hơn, còn `ban-link` và `ban-import` chỉ tải 6 tệp.
 
